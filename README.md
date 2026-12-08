@@ -13,7 +13,6 @@
   <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" />
   <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
-  <img src="https://img.shields.io/badge/.NET_MAUI-512BD4?style=flat-square&logo=dotnet&logoColor=white" />
   <img src="https://img.shields.io/badge/Status-In_development-orange?style=flat-square" />
 </p>
 
@@ -50,7 +49,7 @@ Finding people to play tennis with, join a painting workshop or go hiking is har
 - 🔔 **Live notifications:** event and profile updates pushed instantly via a SignalR notification hub
 - 🏆 **Gamification:** points, levels and badges to keep users engaged
 - 🔐 **Authentication:** email/password with JWT, plus Google sign-in
-- 📱 **Two clients:** a React + TypeScript web app and a cross-platform .NET MAUI mobile app
+- 🖥️ **Web client:** a responsive React + TypeScript single-page app (Vite, Tailwind CSS)
 
 ---
 
@@ -60,9 +59,8 @@ The backend follows **Clean Architecture**, with dependencies pointing inward to
 
 ```mermaid
 flowchart TB
-    subgraph Clients
+    subgraph Client
         WEB[React + TypeScript<br/>Vite · Tailwind]
-        MOB[.NET MAUI<br/>MVVM]
     end
     subgraph API[ASP.NET Core 8 Web API]
         CTRL[REST controllers]
@@ -78,7 +76,6 @@ flowchart TB
     end
     WEB --> CTRL
     WEB <--> HUBS
-    MOB --> CTRL
     CTRL --> APP
     HUBS --> APP
     APP --> DOM
@@ -97,7 +94,6 @@ flowchart TB
 | Event-driven updates | Profile changes are published to **RabbitMQ** and handled by consumers, keeping the API responsive |
 | Performance | **Redis** caching layer behind an `IAppCache` abstraction |
 | Security | JWT authentication with Google sign-in support |
-| Mobile | .NET MAUI app built with MVVM and an authenticated HTTP handler |
 
 ---
 
@@ -108,7 +104,6 @@ flowchart TB
 - **Caching:** Redis
 - **Auth:** JWT, Google sign-in
 - **Web client:** React, TypeScript, Vite, Tailwind CSS
-- **Mobile client:** .NET MAUI (MVVM)
 
 ---
 
