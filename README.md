@@ -55,7 +55,7 @@ Finding people to play tennis with, join a painting workshop or go hiking is har
 
 ## 🏗️ Architecture
 
-The backend follows **Clean Architecture**, with dependencies pointing inward toward the domain.
+The backend follows **Onion Architecture**: the domain sits at the core and every dependency points inward. Domain → Application → Infrastructure → API, each in its own project.
 
 ```mermaid
 flowchart TB
@@ -89,7 +89,7 @@ flowchart TB
 
 | Area | Approach |
 |---|---|
-| Architecture | Clean Architecture with separate Domain, Application, Infrastructure and API projects |
+| Architecture | Onion Architecture with separate Domain, Application, Infrastructure and API projects; SOLID principles and dependency injection throughout |
 | Real-time | SignalR hubs for chat and notifications, with a custom user ID provider to route messages to the right user |
 | Event-driven updates | Profile changes are published to **RabbitMQ** and handled by consumers, keeping the API responsive |
 | Performance | **Redis** caching layer behind an `IAppCache` abstraction |
